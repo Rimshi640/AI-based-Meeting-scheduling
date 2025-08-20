@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Meeting Scheduler - Schedule Form</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .custom-room-input {
+            display: none;
+            margin-top: 5px;
+        }
+        .room-entry.show-custom .custom-room-input {
+            display: block;
+        }
+        .meeting-entry .member-box {
+            border: 1px solid #ccc;
+            padding: 10px;
+            margin: 5px 0;
+            max-height: 150px;
+            overflow-y: auto;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .meeting-entry .member-box label {
+            display: block;
+            margin: 2px 0;
+        }
+        .meeting-entry {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body class="schedule_form">
+    <div class="container">
+        <h1>Schedule a Meeting</h1>
+        <nav>
+            <a href="{{ url_for('schedule_form') }}">Schedule</a>
+            <a href="{{ url_for('history') }}">History</a>
+            <a href="{{ url_for('feedback') }}">Feedback</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </nav>
+
+        <form method="POST">
+            <div class="section">
+                <h2>Rooms</h2>
+                <div class="room-entry">
+                    <select name="room_name" class="room-select" required>
+                        <option value="" disabled selected>Select a Room</option>
+                        <option value="Room 1">Room 1</option>
+                        <option value="Room 2">Room 2</option>
+                        <option value="Room 3">Room 3</option>
+                        <option value="Room 4">Room 4</option>
+                        <option value="Room 5">Room 5</option>
+                        <option value="Room 6">Room 6</option>
+                        <option value="Room 7">Room 7</option>
+                        <option value="Room 8">Room 8</option>
+                        <option value="Room 9">Room 9</option>
+                        <option value="Room 10">Room 10</option>
+                        <option value="other">Other</option>
+                    </select>
+                    <button type="button" class="add-room">Add Room</button>
+                </div>
+                <div class="room-entries"></div>
+            </div>
+
+            <div class="section">
+                <h2>Meetings</h2>
+                <div class="meeting-entries">
+                    <div class="meeting-entry" data-index="0">
+                        <input type="text" name="meeting_name" placeholder="Meeting Name" required>
+                        <input type="number" name="meeting_duration" placeholder="Duration (hours)" min="1" required>
+                        <input type="time" name="meeting_time" required step="3600">
+                        <div class="member-box" name="meeting_members_0">
+                            {% for name, role in employees %}
+                                <label>
+                                    <input type="checkbox" name="meeting_members_0" value="{{ name }}">
+                                    {{ name }} ({{ role }})
+                                </label>
+                            {% endfor %}
+                        </div>
+                        <button type="button" class="remove-button">Remove</button>
+                    </div>
+                </div>
+                <button type="button" class="add-meeting">Add Meeting</button>
+            </div>
+
+            <div class="section">
+                <h2>Schedule Date</h2>
+                <input type="date" name="schedule_date" required>
+            </div>
+
+            <button type="submit" class="generate-button">Generate Schedule</button>
+        </form>
+    </div>
+
+    <script>
+        let meetingIndex = 0;
+        let roomIndex = 0;
+
+        document.querySelector('.add-meeting').addEventListener('click', () => {
+            const meetingEntry = document.createElement('div');
+            meetingEntry.className = 'meeting-entry';
+            meetingEntry.dataset.index = meetingIndex++;
+            meetingEntry.innerHTML = `
+                <input type="text" name="meeting_name" placeholder="Meeting Name" required>
+                <input type="number" name="meeting_duration" placeholder="Duration (hours)" min="1" required>
+                <input type="time" name="meeting_time" required step="3600">
+                <div class="member-box" name="meeting_members_${meetingIndex}">
+                    {% for name, role in employees %}
+                        <label>
+                            <input type="checkbox" name="meeting_members_${meetingIndex}" value="{{ name }}">
+                            {{ name }} ({{ role }})
+                        </label>
+                    {% endfor %}
+                </div>
+                <button type="button" class="remove-button">Remove</button>
+            `;
+            document.querySelector('.meeting-entries').appendChild(meetingEntry);
+        });
+
+        document.querySelector('.add-room').addEventListener('click', () => {
+            const roomEntry = document.createElement('div');
+            roomEntry.className = 'room-entry';
+            roomEntry.dataset.index = roomIndex++;
+            roomEntry.innerHTML = `
+                <select name="room_name" class="room-select" required>
+                    <option value="" disabled selected>Select a Room</option>
+                    <option value="Room 1">Room 1</option>
+                    <option value="Room 2">Room 2</option>
+                    <option value="Room 3">Room 3</option>
+                    <option value="Room 4">Room 4</option>
+                    <option value="Room 5">Room 5</option>
+                    <option value="Room 6">Room 6</option>
+                    <option value="Room 7">Room 7</option>
+                    <option value="Room 8">Room 8</option>
+                    <option value="Room 9">Room 9</option>
+                    <option value="Room 10">Room 10</option>
+                    <option value="other">Other</option>
+                </select>
+                <button type="button" class="remove-button">Remove</button>
+            `;
+            document.querySelector('.room-entries').appendChild(roomEntry);
+        });
+
+        document.addEventListener('click', (e) => {
+            if (e.target.className === 'remove-button') {
+                e.target.parentElement.remove();
+            }
+        });
+    </script>
+</body>
+</html>

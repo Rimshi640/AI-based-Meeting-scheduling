@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Schedule History</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f2f5;
+            color: #333;
+        }
+        .container {
+            max-width: 95%;
+            margin: 2rem auto;
+            padding: 2rem;
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            overflow-x: auto;
+        }
+        h1 {
+            color: #1a202c;
+        }
+        .history-item {
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            padding: 1.5rem;
+            background-color: #fdfdfd;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+        .schedule-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+        .schedule-table th, .schedule-table td {
+            border: 1px solid #e2e8f0;
+            padding: 0.5rem;
+            text-align: left;
+            vertical-align: top;
+            font-size: 0.875rem; /* Smaller font for history view */
+        }
+        .schedule-table th {
+            background-color: #edf2f7;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        .schedule-table tr:nth-child(even) {
+            background-color: #f7fafc;
+        }
+        .meeting-cell {
+            min-width: 120px;
+        }
+        .free-slot {
+            background-color: #d1fae5;
+            font-style: italic;
+            color: #38a169;
+        }
+        .unscheduled-list {
+            background-color: #fef2f2;
+            border: 1px solid #ef4444;
+            color: #b91c1c;
+            padding: 0.75rem;
+            border-radius: 6px;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+        }
+        .unscheduled-list ul {
+            list-style-type: disc;
+            margin-left: 1rem;
+        }
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.1s ease;
+        }
+        .btn-primary {
+            background-color: #4f46e5;
+            color: white;
+        }
+        .btn-primary:hover {
+            background-color: #4338ca;
+            transform: translateY(-1px);
+        }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen">
+    <div class="container">
+        <h1 class="text-4xl font-extrabold text-center mb-8">Schedule History</h1>
+
+        {% if history %}
+            <div class="space-y-6">
+                {% for record in history %}
+                    <div class="history-item">
+                        <h2 class="text-xl font-bold text-indigo-700 mb-2">Schedule ID: {{ record.id }}</h2>
+                        <p class="text-gray-600 text-sm mb-1">Generated On: {{ record.created_at }}</p>
+                        <p class="text-gray-600 text-sm mb-3">For Date: <strong class="text-indigo-800">{{ record.schedule_date }}</strong></p>
+
+                        {% if record.unscheduled_meetings %}
+                            <div class="unscheduled-list">
+                                <h3 class="text-md font-semibold mb-1">Unscheduled Meetings:</h3>
+                                <ul class="mt-1">
+                                    {% for meeting in record.unscheduled_meetings %}
+                                        <li>{{ meeting }}</li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                        {% endif %}
+
+                        {% for room in record.rooms %}
+                            <h3 class="text-lg font-semibold mt-4 mb-2 text-gray-800">Room: {{ room }}</h3>
+                            <table class="schedule-table">
+                                <thead>
+                                    <tr>
+                                        <th class="w-20">Time Slot</th>
+                                        {% for day in record.days %}
+                                            <th>{{ day }}</th>
+                                        {% endfor %}
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for time_slot in record.time_slots %}
+                                        <tr>
+                                            <td class="font-semibold text-gray-700">{{ time_slot }}</td>
+                                            {% for day in record.days %}
+                                                {% set meeting_info = record.schedule[room][day][loop.index0] %}
+                                                <td class="meeting-cell {% if meeting_info and meeting_info.meeting == 'Free' %}free-slot{% endif %}">
+                                                    {% if meeting_info %}
+                                                        <strong>{{ meeting_info.meeting }}</strong>
+                                                        <br>
+                                                        <span class="text-xs text-gray-500">
+                                                            {% if meeting_info.members != 'None' %}
+                                                                Participants: {{ meeting_info.members }}
+                                                            {% endif %}
+                                                        </span>
+                                                    {% else %}
+                                                        N/A
+                                                    {% endif %}
+                                                </td>
+                                            {% endfor %}
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        {% endfor %}
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="text-center text-gray-600 text-lg mt-10">No schedules found in your history. Start by creating one!</p>
+        {% endif %}
+
+        <div class="flex justify-center mt-8">
+            <a href="{{ url_for('schedule_form') }}" class="btn btn-primary">Back to Scheduler</a>
+        </div>
+    </div>
+</body>
+</html>

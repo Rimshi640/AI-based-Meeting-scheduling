@@ -1,0 +1,484 @@
+/* General Body Styles */
+body {
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    background-color: #f5f7fa; /* Light, calming background */
+    margin: 0;
+    padding: 20px;
+    color: #2d3748; /* Darker text for readability */
+    line-height: 1.5;
+    display: flex; /* Use flexbox for vertical centering on simple pages */
+    min-height: 100vh; /* Ensure body takes full viewport height */
+    align-items: center; /* Center content vertically */
+    justify-content: center; /* Center content horizontally */
+}
+
+/* Main Container */
+.container {
+    max-width: 900px;
+    width: 100%; /* Ensure it takes full width up to max-width */
+    margin: 20px auto;
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    /* For simple pages like login/register, allow smaller max-width */
+    max-width: 500px; /* Default max-width for smaller forms */
+}
+
+/* Adjust container for pages with more content (like schedule_form, schedule, history) */
+body.full-width-page .container {
+    max-width: 950px; /* Wider for detailed pages */
+}
+
+
+/* Headings */
+h1 {
+    color: #1a56a6; /* Deep blue for main titles */
+    text-align: center;
+    font-size: 2.2em;
+    margin-bottom: 25px; /* Increased margin */
+    font-weight: 700; /* Bolder for impact */
+    letter-spacing: -0.02em; /* Slightly tighter for a modern look */
+}
+
+h2 {
+    color: #4a5568; /* Darker gray for section titles */
+    font-size: 1.6em;
+    margin-bottom: 20px; /* Increased margin */
+    font-weight: 600;
+    border-bottom: 1px solid #ebf1f5; /* Subtle separator */
+    padding-bottom: 10px;
+    text-align: left; /* Align section titles left */
+}
+
+/* Navigation */
+nav {
+    text-align: center;
+    margin-bottom: 30px; /* More space below navigation */
+    padding-bottom: 15px; /* More padding below links */
+    border-bottom: 1px solid #e0e6ed; /* Consistent separator */
+}
+
+nav a {
+    margin: 0 15px; /* More spacing between links */
+    text-decoration: none;
+    color: #2b7af0; /* Bright, inviting blue for links */
+    font-weight: 600; /* Bolder links */
+    font-size: 1.05em; /* Slightly larger text */
+    transition: color 0.2s ease, transform 0.2s ease;
+    padding: 5px 0; /* Add padding for better hover area */
+    position: relative; /* For underline effect */
+}
+
+nav a:hover {
+    color: #1a56a6; /* Darker blue on hover */
+    transform: translateY(-2px); /* Subtle lift effect */
+}
+
+/* Optional: Underline effect on hover */
+nav a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: 0;
+    left: 0;
+    background-color: #1a56a6;
+    transition: width 0.3s ease-out;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+
+/* Forms */
+form {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column; /* Stack elements vertically */
+    gap: 15px; /* Spacing between form elements */
+}
+
+/* Section Styling (used for dynamic parts like rooms/meetings) */
+.section {
+    background-color: #fcfdfe; /* Very light background for sections */
+    padding: 25px;
+    margin-bottom: 25px; /* More spacing between sections */
+    border-radius: 8px;
+    border: 1px solid #e0e6ed; /* Soft border */
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03); /* Very subtle shadow for depth */
+}
+.section h2 { /* Override h2 for sections to be left-aligned */
+    text-align: left;
+    color: #4a5568;
+    margin-bottom: 15px;
+    border-bottom: 1px dashed #cfd7e1; /* Dashed separator for sub-sections */
+    padding-bottom: 10px;
+    font-size: 1.5em;
+    font-weight: 600;
+}
+
+
+/* Labels */
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600; /* Bolder labels */
+    color: #4a5568;
+    font-size: 0.95em;
+}
+
+/* Input Fields & Textarea, Select */
+input[type="text"],
+input[type="password"],
+input[type="number"],
+textarea,
+select {
+    width: calc(100% - 20px); /* Adjust width for padding */
+    padding: 12px; /* More padding inside inputs */
+    margin-bottom: 10px; /* Reduced margin, as form uses gap */
+    border: 1px solid #cdd5e0; /* Softer border color */
+    border-radius: 6px; /* Nicer rounded corners */
+    font-size: 1em;
+    color: #333;
+    background-color: #fff;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease; /* Smooth transition for focus */
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: #2b7af0; /* Blue border on focus */
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(43, 122, 240, 0.2); /* Soft blue glow on focus */
+}
+
+/* Buttons */
+button {
+    background-color: #2b7af0; /* Primary blue button color */
+    color: white;
+    padding: 12px 20px; /* More padding */
+    border: none;
+    border-radius: 6px; /* More rounded */
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: 600;
+    margin-top: 10px; /* Margin above buttons (can be adjusted with form gap) */
+    transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease; /* Smooth transitions */
+    min-width: 120px; /* Ensure a minimum width for aesthetic consistency */
+}
+
+button:hover {
+    background-color: #1a56a6; /* Darker blue on hover */
+    transform: translateY(-2px); /* Slight lift */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Subtle shadow on hover */
+}
+
+.generate-button {
+    background-color: #38a169; /* Vibrant green for generation */
+    padding: 15px 20px; /* Larger padding */
+    font-size: 1.15em; /* Larger font size */
+    width: auto; /* Allow button to size based on content or align with flex */
+    align-self: center; /* Center the button within the flex container */
+    margin-top: 30px; /* More space above it */
+    box-shadow: 0 4px 12px rgba(56, 161, 105, 0.3); /* Green shadow */
+}
+
+.generate-button:hover {
+    background-color: #2f855a; /* Darker green on hover */
+    transform: translateY(-3px); /* More pronounced lift */
+    box-shadow: 0 6px 15px rgba(56, 161, 105, 0.4); /* Stronger green shadow */
+}
+
+/* Error Messages */
+.error {
+    color: #e53e3e; /* Red color for errors */
+    background-color: #ffeaea; /* Light red background */
+    padding: 12px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    text-align: center;
+    font-weight: 500;
+    border: 1px solid #e53e3e;
+}
+
+/* Links (general purpose) */
+.links {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 0.95em;
+}
+
+.links a {
+    color: #2b7af0;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+.links a:hover {
+    color: #1a56a6;
+    text-decoration: underline;
+}
+
+/* Room and Meeting Entry (dynamic form rows) */
+.room-entry, .meeting-entry {
+    display: flex;
+    align-items: center;
+    gap: 15px; /* More spacing between input and button */
+    margin-bottom: 10px; /* Space between rows */
+}
+
+.room-entry input, .meeting-entry input {
+    flex-grow: 1; /* Allow inputs to take available space */
+    margin-bottom: 0; /* Remove default margin from inputs here */
+}
+
+/* Remove Button for dynamic rows */
+.remove-button {
+    background-color: #f05252; /* Soft red */
+    padding: 8px 15px;
+    font-size: 0.9em;
+    min-width: auto; /* Don't force min-width here */
+    margin-top: 0; /* Align with input */
+}
+
+.remove-button:hover {
+    background-color: #d62d2d; /* Darker red on hover */
+}
+
+/* Employee List Container (Checkbox Area) */
+.employee-list-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px; /* Space between individual employee items */
+    padding: 15px;
+    background-color: #f7fafd; /* Light background for the list area */
+    border-radius: 8px;
+    border: 1px solid #e0e6ed;
+    margin-bottom: 20px; /* Space below the container */
+}
+
+.employee-item {
+    display: flex;
+    align-items: center;
+    padding: 8px 12px;
+    background-color: #e1effc; /* Light blue background for each item */
+    border-radius: 6px;
+    border: 1px solid #a8cfee; /* Matching border */
+    transition: background-color 0.2s ease, box-shadow 0.2s ease;
+    cursor: pointer; /* Indicate it's clickable */
+}
+
+.employee-item:hover {
+    background-color: #d1e4fb; /* Slightly darker blue on hover */
+    box-shadow: 0 2px 5px rgba(43, 122, 240, 0.1); /* Subtle shadow on hover */
+}
+
+.employee-item input[type="checkbox"] {
+    margin-right: 10px;
+    /* Optional: custom checkbox styling */
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border: 2px solid #2b7af0;
+    border-radius: 4px;
+    background-color: #fff;
+    cursor: pointer;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0; /* Prevent shrinking */
+}
+
+.employee-item input[type="checkbox"]:checked {
+    background-color: #2b7af0;
+    border-color: #2b7af0;
+}
+
+.employee-item input[type="checkbox"]:checked::after {
+    content: '✔'; /* Checkmark */
+    color: white;
+    font-size: 14px;
+    line-height: 1;
+}
+
+.employee-item label {
+    margin: 0 0 0 8px; /* Reset margin for inline display */
+    font-weight: normal; /* Labels within items can be lighter */
+    cursor: pointer;
+}
+
+/* Note */
+.note {
+    background-color: #edf7ff; /* Very light blue */
+    padding: 15px;
+    border-left: 5px solid #2b7af0; /* Prominent blue border */
+    border-radius: 8px;
+    margin-top: 20px;
+    font-size: 0.95em;
+    color: #4a5568;
+    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.03); /* Subtle shadow */
+}
+
+/* Table Styles (for schedule and history display) */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 25px;
+    background-color: #fff;
+    border-radius: 8px;
+    overflow: hidden; /* Ensures rounded corners clip content */
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05); /* Soft shadow for tables */
+}
+
+th, td {
+    border: 1px solid #e2e8f0; /* Consistent, light border */
+    padding: 12px;
+    text-align: left;
+    vertical-align: top;
+}
+
+th {
+    background-color: #f0f4f7; /* Light header background */
+    color: #4a5568;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.85em;
+    letter-spacing: 0.05em;
+}
+
+tr:nth-child(even) {
+    background-color: #f9fafb; /* Subtle zebra striping */
+}
+
+tr:hover {
+    background-color: #f1f5f9; /* Light highlight on row hover */
+}
+
+/* Unscheduled List */
+.unscheduled-list {
+    background-color: #fff5f5; /* Light red background */
+    border: 1px solid #e53e3e; /* Red border */
+    padding: 20px;
+    border-radius: 8px;
+    margin-top: 25px;
+    color: #e53e3e; /* Red text for warning */
+    font-weight: 500;
+    box-shadow: 0 2px 8px rgba(229, 62, 62, 0.1);
+}
+
+.unscheduled-list h2, .unscheduled-list h4 {
+    color: #e53e3e; /* Keep heading red */
+    text-align: left; /* Ensure title is left-aligned */
+    margin-bottom: 10px;
+    font-size: 1.3em;
+    border-bottom: none; /* No border for these headings */
+    padding-bottom: 0;
+}
+
+.unscheduled-list ul {
+    list-style-type: disc;
+    padding-left: 25px;
+    margin-top: 10px;
+    color: #4a5568; /* Darker gray for bullet point text */
+    font-weight: normal;
+}
+
+/* History Item */
+.history-item {
+    padding: 20px;
+    margin-bottom: 25px;
+    background-color: #fff;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.history-item h3 {
+    color: #1a56a6;
+    font-size: 1.5em;
+    margin-bottom: 15px;
+    font-weight: 600;
+    text-align: left; /* Align history item titles left */
+    border-bottom: 1px dashed #cfd7e1;
+    padding-bottom: 10px;
+}
+
+.history-item h4 {
+    color: #4a5568;
+    font-size: 1.2em;
+    margin-top: 20px;
+    margin-bottom: 10px;
+    text-align: left;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    body {
+        padding: 15px;
+    }
+    .container {
+        padding: 20px;
+        margin: 15px auto;
+    }
+    h1 {
+        font-size: 2em;
+    }
+    h2 {
+        font-size: 1.4em;
+    }
+    nav a {
+        margin: 0 8px;
+        font-size: 0.95em;
+    }
+    .room-entry, .meeting-entry {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+    }
+    .remove-button {
+        width: 100%; /* Full width on small screens */
+        margin-top: 5px; /* Add some space if stacked */
+    }
+    input[type="text"],
+    input[type="password"],
+    input[type="number"],
+    textarea,
+    select {
+        width: calc(100% - 24px); /* Account for padding */
+    }
+    .generate-button {
+        font-size: 1em;
+        padding: 12px;
+    }
+    th, td {
+        padding: 8px;
+        font-size: 0.9em;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 15px;
+        margin: 10px auto;
+    }
+    h1 {
+        font-size: 1.8em;
+    }
+    nav {
+        flex-direction: column;
+        gap: 5px;
+    }
+    nav a {
+        display: block;
+        margin: 5px 0;
+    }
+    .employee-item {
+        width: 100%; /* Stack employee items */
+    }
+}

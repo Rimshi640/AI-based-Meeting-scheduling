@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generated Schedule</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        /* Specific styles for the schedule table, can be moved to style.css if desired */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+            vertical-align: top;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        .unscheduled-list {
+            color: red;
+            font-weight: bold;
+            margin-top: 20px;
+            padding: 15px;
+            border: 1px solid red;
+            background-color: #ffeaea;
+            border-radius: 5px;
+        }
+        .unscheduled-list ul {
+            list-style-type: disc;
+            padding-left: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Generated Meeting Schedule</h1>
+        <nav>
+            <a href="{{ url_for('schedule_form') }}">New Schedule</a> |
+            <a href="{{ url_for('history') }}">View History</a> |
+            <a href="{{ url_for('feedback') }}">Give Feedback</a> |
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </nav>
+
+        {% if unscheduled_meetings %}
+        <div class="unscheduled-list">
+            <h2>Unscheduled Meetings:</h2>
+            <ul>
+                {% for meeting in unscheduled_meetings %}
+                <li>{{ meeting }} - (Could not be placed due to conflicts, invalid duration, or lack of selected participants)</li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+
+        {% if schedule_data %}
+            {% for room_name in rooms %}
+                <h2>Room: {{ room_name }}</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Time Slot</th>
+                            {% for day in days %}
+                                <th>{{ day }}</th>
+                            {% endfor %}
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for time_slot_index in range(time_slots|length) %}
+                            <tr>
+                                <td>{{ time_slots[time_slot_index] }}</td>
+                                {% for day in days %}
+                                    <td>
+                                        {% set slot_info = schedule_data[room_name][day][time_slot_index] %}
+                                        {% if slot_info and slot_info.meeting != 'Free' %}
+                                            <strong>Meeting:</strong> {{ slot_info.meeting }}<br>
+                                            <strong>Members:</strong> {{ slot_info.members }}<br>
+                                            <strong>Time:</strong> {{ slot_info.time }}<br>
+                                            <strong>Room:</strong> {{ slot_info.room }}
+                                        {% else %}
+                                            Free
+                                        {% endif %}
+                                    </td>
+                                {% endfor %}
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% endfor %}
+        {% else %}
+            <p>No schedule generated or an error occurred.</p>
+        {% endif %}
+    </div>
+</body>
+</html>
